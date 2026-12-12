@@ -1,0 +1,34 @@
+[project]
+name = "pickleguard"
+version = "0.1.0"
+description = "Defensive static-analysis scanner for ML model files (pickle-based)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=7.4.0",
+    "tqdm>=4.66.0",
+    "jinja2>=3.1.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0.0"]
+joblib = ["joblib>=1.3.0"]
+dev = [
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

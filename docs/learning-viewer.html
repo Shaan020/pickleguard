@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickleGuard Learning Docs - Day 1 & 2</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #1e293b;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+        .day-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.06);
+            margin-bottom: 32px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .day-header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 24px 32px;
+        }
+        .day-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .day-status {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .day-content {
+            padding: 32px;
+        }
+        .section {
+            margin-bottom: 32px;
+        }
+        .section:last-child { margin-bottom: 0; }
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: "";
+            width: 6px;
+            height: 20px;
+            background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+            border-radius: 3px;
+        }
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .concept-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+        .concept-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+        .concept-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .concept-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .concept-desc {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .file-list {
+            display: grid;
+            gap: 8px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .file-item:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .file-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+        .file-name {
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .file-desc {
+            color: #64748b;
+            margin-left: auto;
+            font-family: inherit;
+            font-size: 0.8rem;
+        }
+        .test-results {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .test-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #bbf7d0;
+        }
+        .test-stat:last-child { border-bottom: none; }
+        .test-label { color: #166534; font-weight: 500; }
+        .test-value { color: #15803d; font-weight: 700; font-size: 1.1rem; }
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        .code-block .keyword { color: #c084fc; }
+        .code-block .string { color: #86efac; }
+        .code-block .comment { color: #64748b; }
+        .code-block .function { color: #60a5fa; }
+        .code-block .class { color: #f472b6; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td { color: #475569; font-size: 0.9rem; }
+        tr:hover td { background: #f8fafc; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .badge-critical { background: #fef2f2; color: #dc2626; }
+        .badge-high { background: #fff7ed; color: #ea580c; }
+        .badge-safe { background: #f0fdf4; color: #16a34a; }
+        .badge-done { background: #dcfce7; color: #166534; }
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 640px) {
+            .container { padding: 24px 16px; }
+            h1 { font-size: 1.8rem; }
+            .day-header { padding: 20px 20px; }
+            .day-content { padding: 20px; }
+            .concept-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ PickleGuard Learning Docs</h1>
+            <p class="subtitle">Day 1 &amp; 2 — Core Concepts &amp; Implementation Notes</p>
+        </header>
+
+        <!-- DAY 1 -->
+        <article class="day-card">
+            <div class="day-header">
+                <h2>📅 Day 1 — Foundation &amp; Sample Generation</h2>
+                <span class="day-status">Done</span>
+            </div>
+            <div class="day-content">
+                <div class="section">
+                    <h3 class="section-title">What Was Built</h3>
+                    <div class="file-list">
+                        <div class="file-item">
+                            <span class="file-icon">📁</span>
+                            <span class="file-name">src/pickleguard/__init__.py</span>
+                            <span class="file-desc">Package init</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">pyproject.toml</span>
+                            <span class="file-desc">Dependencies (pytest, tqdm, jinja2, safetensors)</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📝</span>
+                            <span class="file-name">docs/learn_pickle.py</span>
+                            <span class="file-desc">Interactive pickle learning script</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">⚙️</span>
+                            <span class="file-name">scripts/make_samples.py</span>
+                            <span class="file-desc">Generates 6 benign test pickles</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📊</span>
+                            <span class="file-name">tests/samples/*.pkl</span>
+                            <span class="file-desc">6 sample files + README</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📚</span>
+                            <span class="file-name">docs/NOTES.md</span>
+                            <span class="file-desc">Safe vs unsafe comparison table</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">6 Test Samples Generated</h3>
+                    <table>
+                        <thead>
+                            <tr><th>File</th><th>Pattern</th><th>Expected</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>clean_dict.pkl</code></td>
+                                <td>Plain dict, no <code>__reduce__</code></td>
+                                <td><span class="badge badge-safe">SAFE</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>reduce_os_system_echo.pkl</code></td>
+                                <td><code>GLOBAL os system</code> + <code>REDUCE</code></td>
+                                <td><span class="badge badge-critical">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>reduce_eval_benign.pkl</code></td>
+                                <td><code>GLOBAL builtins eval</code> + <code>REDUCE</code></td>
+                                <td><span class="badge badge-critical">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>reduce_subprocess_echo.pkl</code></td>
+                                <td><code>GLOBAL subprocess run</code> + <code>REDUCE</code></td>
+                                <td><span class="badge badge-critical">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>reduce_builtins_exec_print.pkl</code></td>
+                                <td><code>GLOBAL builtins exec</code> + <code>REDUCE</code></td>
+                                <td><span class="badge badge-critical">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>protocol5_stackglobal.pkl</code></td>
+                                <td>Protocol 5 <code>STACK_GLOBAL</code></td>
+                                <td><span class="badge badge-safe">SAFE</span> (benign class)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Key Pickle Concepts Learned</h3>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-number">1</div>
+                            <div class="concept-title">Pickle = Stack VM</div>
+                            <div class="concept-desc">Pickle isn't just data — it's a program for a stack-based virtual machine. Opcodes manipulate a stack + memo (cache).</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">2</div>
+                            <div class="concept-title">Key Opcodes</div>
+                            <div class="concept-desc"><code>MARK</code> (start container), <code>BINPUT</code> (memoize), <code>GLOBAL</code> (push global by name), <code>REDUCE</code> (execute callable), <code>STOP</code> (end).</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">3</div>
+                            <div class="concept-title"><code>__reduce__</code> = The Danger</div>
+                            <div class="concept-desc">Returns <code>(callable, args)</code>. On unpickle: <code>callable(*args)</code>. Attacker returns <code>(os.system, ("rm -rf /",))</code>.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">4</div>
+                            <div class="concept-title">Protocol 4+ = <code>STACK_GLOBAL</code></div>
+                            <div class="concept-desc">Module/name pushed as strings on stack, then popped by <code>STACK_GLOBAL</code>. More flexible = harder to static-analyze.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">5</div>
+                            <div class="concept-title">Safetensors = Safe by Design</div>
+                            <div class="concept-desc">No VM, no opcodes, no code execution. Just tensor headers + raw bytes. Fast-path as "Safe".</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- DAY 2 -->
+        <article class="day-card">
+            <div class="day-header">
+                <h2>📅 Day 2 — Core Static Analysis Engine</h2>
+                <span class="day-status">Done</span>
+            </div>
+            <div class="day-content">
+                <div class="section">
+                    <h3 class="section-title">Files Created</h3>
+                    <div class="file-list">
+                        <div class="file-item">
+                            <span class="file-icon">🔍</span>
+                            <span class="file-name">src/pickleguard/formats.py</span>
+                            <span class="file-desc">FormatDetector — magic bytes + ZIP extraction</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">⚡</span>
+                            <span class="file-name">src/pickleguard/analyzer.py</span>
+                            <span class="file-desc">OpcodeAnalyzer — core engine (genops streaming)</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📊</span>
+                            <span class="file-name">src/pickleguard/scoring.py</span>
+                            <span class="file-desc">RiskScorer — Critical/High/Medium/Low/Safe</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📄</span>
+                            <span class="file-name">src/pickleguard/report.py</span>
+                            <span class="file-desc">HTML reports with Jinja2</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">🖥️</span>
+                            <span class="file-name">src/pickleguard/cli.py</span>
+                            <span class="file-desc">Full CLI — file/dir, JSON, HTML, --allowlist</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">✅</span>
+                            <span class="file-name">tests/test_analyzer.py</span>
+                            <span class="file-desc">31 parametrized tests — all passing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Test Results</h3>
+                    <div class="test-results">
+                        <div class="test-stat">
+                            <span class="test-label">Total Tests</span>
+                            <span class="test-value">31 / 31 passing</span>
+                        </div>
+                        <div class="test-stat">
+                            <span class="test-label">Malicious Samples Detected</span>
+                            <span class="test-value">5 / 5 = CRITICAL</span>
+                        </div>
+                        <div class="test-stat">
+                            <span class="test-label">Clean Samples Passed</span>
+                            <span class="test-value">2 / 2 = SAFE</span>
+                        </div>
+                        <div class="test-stat">
+                            <span class="test-label">Malformed Pickle Handling</span>
+                            <span class="test-value">Returns ERROR finding, no crash</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">5 Interview-Explainable Concepts</h3>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-number">1</div>
+                            <div class="concept-title">Generators (yield)</div>
+                            <div class="concept-desc"><code>pickletools.genops</code> streams opcodes one-by-one via <code>yield</code>. Memory-efficient, lazy, handles huge pickles without loading all into RAM.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">2</div>
+                            <div class="concept-title">Dataclasses</div>
+                            <div class="concept-desc"><code>@dataclass</code> auto-generates <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code>. Clean <code>Finding</code> objects with type hints, less boilerplate.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">3</div>
+                            <div class="concept-title">Memo & STACK_GLOBAL</div>
+                            <div class="concept-desc">Protocol 4+ pushes module/name as strings on stack. We simulate the VM stack to pop them at <code>STACK_GLOBAL</code>. Also tracks <code>MEMOIZE</code>/<code>BINPUT</code>.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">4</div>
+                            <div class="concept-title">Blocklist vs Allowlist</div>
+                            <div class="concept-desc"><b>Blocklist</b> = "allow by default" — bypassable (attacker uses module you forgot). <b>Allowlist</b> = "deny by default" — catches unknowns, noisier. We use hybrid: blocklist always checked, allowlist mode adds default-deny.</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-number">5</div>
+                            <div class="concept-title">Graceful Error Handling</div>
+                            <div class="concept-desc">Wrap <code>genops</code> in try/except. Malformed/truncated pickles return <code>ERROR</code> finding instead of crashing. Scanner never dies on bad input.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">CLI Usage</h3>
+                    <div class="code-block"><span class="comment"># Scan single file</span>
+<span class="function">pickleguard</span> model.pkl
+
+<span class="comment"># Scan directory recursively</span>
+<span class="function">pickleguard</span> models/ -r
+
+<span class="comment"># Default-deny (allowlist) mode</span>
+<span class="function">pickleguard</span> model.pkl --allowlist
+
+<span class="comment"># JSON output</span>
+<span class="function">pickleguard</span> model.pkl --json
+
+<span class="comment"># HTML report</span>
+<span class="function">pickleguard</span> model.pkl --html report.html</div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Blocklist Highlights (50+ entries)</h3>
+                    <table>
+                        <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+                        <tbody>
+                            <tr><td>Shell Execution</td><td><code>os.system</code>, <code>os.popen</code>, <code>posix.system</code>, <code>nt.system</code> (Windows)</td></tr>
+                            <tr><td>Subprocess</td><td><code>subprocess.run</code>, <code>Popen</code>, <code>call</code>, <code>check_output</code></td></tr>
+                            <tr><td>Code Execution</td><td><code>builtins.eval</code>, <code>exec</code>, <code>compile</code>, <code>__import__</code></td></tr>
+                            <tr><td>Network</td><td><code>socket.socket</code>, <code>urllib.request.urlopen</code>, <code>requests.get/post</code></td></tr>
+                            <tr><td>File System</td><td><code>shutil.rmtree</code>, <code>os.remove</code>, <code>builtins.open</code></td></tr>
+                            <tr><td>Native Code</td><td><code>ctypes.CDLL</code>, <code>ctypes.windll</code>, <code>pty.spawn</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Allowlist Highlights (100+ entries)</h3>
+                    <table>
+                        <thead><tr><th>Library</th><th>Key Entries</th></tr></thead>
+                        <tbody>
+                            <tr><td>NumPy</td><td><code>numpy.core.multiarray._reconstruct</code>, <code>ndarray</code>, <code>dtype</code></td></tr>
+                            <tr><td>PyTorch</td><td><code>torch._utils._rebuild_tensor_v2</code>, <code>FloatStorage</code>, <code>Tensor</code></td></tr>
+                            <tr><td>Collections</td><td><code>OrderedDict</code>, <code>defaultdict</code>, <code>Counter</code>, <code>namedtuple</code></td></tr>
+                            <tr><td>sklearn</td><td><code>RandomForestClassifier</code>, <code>Pipeline</code>, <code>StandardScaler</code></td></tr>
+                            <tr><td>pandas</td><td><code>DataFrame</code>, <code>Series</code>, <code>Index</code></td></tr>
+                            <tr><td>Built-ins</td><td><code>dict</code>, <code>list</code>, <code>tuple</code>, <code>set</code>, <code>datetime</code>, <code>UUID</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </article>
+
+        <footer>
+            <p>Generated from <code>docs/DAY_1_LEARNING.md</code> &amp; <code>docs/DAY_2_LEARNING.md</code></p>
+            <p>Open this file in Edge/VS Code for best viewing experience</p>
+        </footer>
+    </div>
+</body>
+</html>
